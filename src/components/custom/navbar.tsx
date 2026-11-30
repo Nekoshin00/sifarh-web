@@ -35,14 +35,17 @@ export default function Navbar() {
                     </DrawerTrigger>
                     <DrawerContent>
                         <DrawerHeader>
-                            <DrawerTitle>Are you absolutely sure?</DrawerTitle>
-                            <DrawerDescription>This action cannot be undone.</DrawerDescription>
+                            <DrawerTitle>SIFARH</DrawerTitle>
+                            <DrawerDescription>Menu de navegación de SIFARH.</DrawerDescription>
                         </DrawerHeader>
                         <div className="p-4">
                             <ul className="font-medium flex flex-col p-4">
-                                <li className="block py-2 px-3 bg-brand rounded-md">Menu Item 1</li>
-                                <li className="block py-2 px-3 bg-brand rounded-md">Menu Item 2</li>
-                                <li className="block py-2 px-3 bg-brand rounded-md">Menu Item 3</li>
+                                <li className="block py-2 px-3 bg-brand rounded-md">
+                                    <a href="/" className="block w-full">Home</a>
+                                </li>
+                                <li className="block py-2 px-3 bg-brand rounded-md">
+                                    <a href="/shopping" className="block w-full">Buy</a>
+                                </li>
                             </ul>
                         </div>
                     </DrawerContent>
@@ -54,13 +57,7 @@ export default function Navbar() {
                             <NavigationMenuLink className="px-3 py-2 rounded-md text-md" render={<a href="/">Home</a>}/>
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <NavigationMenuLink className="px-3 py-2 rounded-md text-md" render={<a href="/about">About</a>}/>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
                             <NavigationMenuLink className="px-3 py-2 rounded-md text-md" render={<a href="/shopping">Buy</a>}/>
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
-                            <NavigationMenuLink className="px-3 py-2 rounded-md text-md" render={<a href="/contact">Contact</a>}/>
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>
