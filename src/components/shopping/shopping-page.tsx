@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Check } from "lucide-react"
 
 import { SandboxCheckout } from "@/components/shopping/sandbox-checkout"
+import { PayPalCheckout } from "@/components/shopping/paypal-checkout"
 import {
   Card,
   CardContent,
@@ -115,11 +116,7 @@ export function ShoppingPage() {
                   {productError}
                 </p>
               ) : null}
-              {!import.meta.env.DEV && product && (
-                <p className="text-sm text-slate-600">
-                  El pago en línea todavía no está disponible.
-                </p>
-              )}
+              {product && <PayPalCheckout />}
               {import.meta.env.DEV && product && <SandboxCheckout />}
               <a
                 href="/downloads"

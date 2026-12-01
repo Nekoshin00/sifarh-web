@@ -8,10 +8,11 @@ El programa se mantiene en un repositorio independiente: [SIFARH-PSA2-main](http
 
 - Registro e inicio de sesión con Supabase Auth.
 - Simulación local de compra con PixelPay Sandbox y generación de una clave de activación.
+- Integración de PayPal Checkout para pagos reales, desactivada por defecto.
 - Historial de compras y consulta individual de las claves de activación desde la cuenta.
 - Descargas privadas para Windows y Linux mediante enlaces temporales, disponibles para usuarios con una compra pagada y licencia activa.
 
-La compra disponible es una simulación local con PixelPay Sandbox; los pagos reales todavía no están habilitados.
+La compra de prueba con PixelPay está disponible localmente. PayPal requiere configuración y permanece desactivado por defecto.
 
 ## Tecnologías
 
@@ -80,6 +81,43 @@ no expongas ese servidor a la red. No habilita pagos de producción. Utiliza
 preferiblemente un proyecto Supabase de pruebas y elimina las compras y
 licencias de prueba cuando ya no las necesites.
 
+### PayPal Checkout
+
+La integración está preparada para una prueba **real de 0,10 USD**, disponible
+para todos los usuarios cuando se habilite. La migración
+`20261130200000_paypal_checkout.sql` cambia el precio de SIFARH a 0,10 USD.
+Revisa y aplica las migraciones a tu proyecto Supabase antes de habilitarla.
+
+En un servidor de producción HTTPS, configura como variables de entorno
+`SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `PAYPAL_CLIENT_ID` y
+`PAYPAL_CLIENT_SECRET` con credenciales **Live**. Mantén las claves secretas
+exclusivamente en el servidor. Configura también la clave publicable de
+Supabase según la sección de configuración y despliega la aplicación.
+Solo después de verificar la configuración, define
+`PAYPAL_CHECKOUT_ENABLED=true` en el servidor y vuelve a desplegar. El pago
+real no se habilita mediante el servidor de desarrollo de Vite.
+
+#### Despliegue en Netlify
+
+Conecta el repositorio a un proyecto de Netlify; el adaptador y los ajustes de
+compilación están configurados en `vite.config.ts` y `netlify.toml`. El dominio
+gratuito `netlify.app` proporciona HTTPS. En **Project configuration →
+Environment variables**, agrega `SUPABASE_URL` y `SUPABASE_PUBLISHABLE_KEY`
+para la compilación, y `SUPABASE_URL`, `SUPABASE_SECRET_KEY`,
+`PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET` y `PAYPAL_CHECKOUT_ENABLED` para
+las funciones. Configura los secretos solo mediante Netlify y limita la
+activación de PayPal al contexto de producción, no a las vistas previas.
+No subas `.env` al repositorio.
+
+El servidor verifica la orden, el importe y la captura antes de registrar la
+compra y crear la licencia. Si se interrumpe el proceso, el usuario puede
+volver a `/shopping` con la misma cuenta para recuperar una compra aprobada o
+usar **Verificar una compra pendiente**. Los reembolsos y contracargos no
+revocan licencias automáticamente; deben gestionarse y conciliarse
+manualmente. Antes de aceptar pagos de clientes, verifica el flujo completo
+en un entorno apropiado, incluida la entrega de la licencia y la recuperación
+ante fallos.
+
 ## Configuración de Supabase
 
 Para un proyecto nuevo, aplica las migraciones de [`supabase/migrations`](supabase/migrations) en orden cronológico. Estas crean los productos, compras, licencias, políticas de acceso, funciones de compra y verificación, el secreto de cifrado en Vault y el bucket privado `sifarh-downloads`.
@@ -100,7 +138,7 @@ Para permitir el registro sin confirmar el correo, desactiva **Confirm email** e
 | Ruta | Descripción |
 | --- | --- |
 | `/` | Página principal. |
-| `/shopping` | Información del producto y compra de prueba local. |
+| `/shopping` | Información del producto, PayPal si está habilitado y compra de prueba local. |
 | `/signup` | Registro de usuario. |
 | `/login` | Inicio de sesión. |
 | `/downloads` | Compras, claves de activación y descargas. |

@@ -137,6 +137,15 @@ export type Database = {
         Args: { p_product_slug: string }
         Returns: string
       }
+      complete_paypal_purchase: {
+        Args: {
+          p_purchase_id: string
+          p_user_id: string
+          p_order_id: string
+          p_capture_id: string
+        }
+        Returns: string
+      }
       get_license_key: {
         Args: { p_purchase_id: string }
         Returns: string | null

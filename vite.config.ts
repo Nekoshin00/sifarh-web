@@ -3,6 +3,7 @@ import { devtools } from "@tanstack/devtools-vite"
 import { tanstackStart } from "@tanstack/react-start/plugin/vite"
 import viteReact from "@vitejs/plugin-react"
 import tailwindcss from "@tailwindcss/vite"
+import netlify from "@netlify/vite-plugin-tanstack-start"
 
 const config = defineConfig(({ mode, command }) => {
   const env = loadEnv(mode, process.cwd(), "")
@@ -18,7 +19,10 @@ const config = defineConfig(({ mode, command }) => {
   }
 
   return {
-    server: { host: "127.0.0.1" },
+    server: { 
+      host: "127.0.0.1",
+      allowedHosts: ["blinker-figurine-ardently.ngrok-free.dev"],
+    },
     define: {
       "import.meta.env.SUPABASE_URL": JSON.stringify(env.SUPABASE_URL),
       "import.meta.env.SUPABASE_PUBLISHABLE_KEY": JSON.stringify(
@@ -26,7 +30,7 @@ const config = defineConfig(({ mode, command }) => {
       ),
     },
     resolve: { tsconfigPaths: true },
-    plugins: [devtools(), tailwindcss(), tanstackStart(), viteReact()],
+    plugins: [devtools(), tailwindcss(), tanstackStart(), netlify(), viteReact()],
   }
 })
 
